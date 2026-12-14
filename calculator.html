@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Calculator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .calculator-card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            width: 340px;
+        }
+        h2 {
+            text-align: center;
+            margin-top: 0;
+            color: #333;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        .op-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+        button {
+            padding: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .op-btn {
+            background-color: #007bff;
+            color: white;
+        }
+        .op-btn:hover {
+            background-color: #0056b3;
+        }
+        .reset-btn {
+            width: 100%;
+            background-color: #6c757d;
+            color: white;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        .reset-btn:hover {
+            background-color: #5a6268;
+        }
+        .output-box {
+            background: #f8f9fa;
+            border-left: 4px solid #007bff;
+            padding: 15px;
+            border-radius: 4px;
+            min-height: 24px;
+            font-size: 15px;
+            color: #222;
+        }
+        .error {
+            border-left-color: #dc3545;
+            color: #dc3545;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculator-card">
+        <h2>Calculator</h2>
+
+        <div class="input-group">
+            <label for="numA">Enter first number:</label>
+            <input type="number" id="numA" placeholder="e.g. 10">
+        </div>
+
+        <div class="input-group">
+            <label for="numB">Enter second number:</label>
+            <input type="number" id="numB" placeholder="e.g. 5">
+        </div>
+
+        <div class="op-buttons">
+            <button class="op-btn" onclick="calculate('+')">+</button>
+            <button class="op-btn" onclick="calculate('-')">−</button>
+            <button class="op-btn" onclick="calculate('*')">×</button>
+            <button class="op-btn" onclick="calculate('/')">/</button>
+        </div>
+
+        <div id="result" class="output-box">
+            Enter two numbers and pick an operation.
+        </div>
+
+        <button class="reset-btn" onclick="resetCalculator()">New Calculation (Clear)</button>
+    </div>
+
+    <script>
+        function calculate(op) {
+            const rawA = document.getElementById("numA").value;
+            const rawB = document.getElementById("numB").value;
+            const resultBox = document.getElementById("result");
+
+            // Reset error styling
+            resultBox.classList.remove("error");
+
+            // Equivalent to Python's ValueError check
+            if (rawA.trim() === "" || rawB.trim() === "" || isNaN(rawA) || isNaN(rawB)) {
+                resultBox.textContent = "Invalid input! Please enter numeric values.";
+                resultBox.classList.add("error");
+                return;
+            }
+
+            const a = parseFloat(rawA);
+            const b = parseFloat(rawB);
+
+            // Equivalent to your inner loop: you can keep clicking +, -, *, / on the same numbers
+            if (op === "+") {
+                resultBox.textContent = `Addition of ${a} and ${b} is: ${a + b}`;
+            } else if (op === "-") {
+                resultBox.textContent = `Subtraction of ${a} and ${b} is: ${a - b}`;
+            } else if (op === "*") {
+                resultBox.textContent = `Multiplication of ${a} and ${b} is: ${a * b}`;
+            } else if (op === "/") {
+                // Equivalent to ZeroDivisionError check
+                if (b === 0) {
+                    resultBox.textContent = "Error! Division by zero is not allowed.";
+                    resultBox.classList.add("error");
+                } else {
+                    const division = (a / b).toFixed(2);
+                    resultBox.textContent = `Division of ${a} and ${b} is: ${division}`;
+                }
+            }
+        }
+
+        // Equivalent to breaking the inner loop to enter new numbers
+        function resetCalculator() {
+            document.getElementById("numA").value = "";
+            document.getElementById("numB").value = "";
+            const resultBox = document.getElementById("result");
+            resultBox.classList.remove("error");
+            resultBox.textContent = "Thank you! Enter new numbers to calculate again.";
+        }
+    </script>
+
+</body>
+</html>
+
